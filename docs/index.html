@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Validate robot telemetry CSVs and download clean data and quality reports.">
+  <title>Robot Dataset Validator</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Robotics data quality</p>
+      <h1>Robot Dataset Validator</h1>
+      <p>Clean robot telemetry and inspect bad rows, timestamp errors, and missing frames.</p>
+    </header>
+    <section aria-labelledby="source-title">
+      <h2 id="source-title">Dataset</h2>
+      <div class="actions">
+        <button id="sample" type="button">Run sample</button>
+        <label for="input">Choose a CSV <input id="input" type="file" accept=".csv,text/csv"></label>
+      </div>
+      <p class="note">Up to 2 MB. Your CSV is processed in this browser.</p>
+      <details><summary>Required CSV columns</summary>
+        <p><code>episode_id, frame, timestamp_s, x_m, y_m, z_m, gripper</code></p>
+      </details>
+      <p id="status" role="status"></p>
+    </section>
+    <div id="results" hidden>
+      <dl class="metrics">
+        <div><dt>Input rows</dt><dd id="input_rows"></dd></div>
+        <div><dt>Accepted rows</dt><dd id="accepted_rows"></dd></div>
+        <div><dt>Rejected rows</dt><dd id="rejected_rows"></dd></div>
+      </dl>
+      <div class="quality">
+        <section><h2>Rejection reasons</h2><ul id="reasons"></ul></section>
+        <section><h2>Missing frames</h2><pre id="gaps"></pre></section>
+      </div>
+      <section>
+        <h2>Download results</h2>
+        <div class="actions">
+          <button id="cleaned">Cleaned CSV</button>
+          <button id="rejected">Rejected CSV</button>
+          <button id="report">JSON report</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
